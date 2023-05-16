@@ -52,4 +52,36 @@ actually.GotError(err).NoError(t)
 
 # Assertion for 2 objects
 
-TBD
+All assertions for 2 objects of Actually have prefix 'Same'.
+
+## Same
+
+```go
+actually.Got(v).Expect(vv).Same(t)
+```
+
+If `v` and `vv` are same, then pass. If 2 objects are different type, then fail. If these are same value, then it passes even if pointer addresses are defference.
+
+## SameNumber
+
+```go
+actually.Got(v).Expect(vv).SameNumber(t)
+```
+
+If `v` and `vv` are combartable and able to assume objects are same value. For example, int32 and int64, or int and float, for kind of numbers.
+
+## SamePointer
+
+```go
+actually.Got(ptr1).Expect(ptr2).SamePointer(t)
+```
+
+If `ptr1` and `ptr2` are pointing same address, then pass.
+
+## SameType
+
+```go
+actually.Got(v).Expect(vv).SameType(t)
+```
+
+If a type of `v` and a type of `vv` are same, then pass. No matter values. Just verify pointer addresses.
