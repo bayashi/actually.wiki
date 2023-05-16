@@ -25,7 +25,7 @@ actually.Got(v).X().True(t)
 You can get diff of 2 objects on anywhere. If these are objects, then these will be compared as dumped data. 
 
 ```go
-fmt.Println(Diff(a, b))
+fmt.Println(actually.Diff(a, b))
 ```
 
 ## Wrapper functions of testing module
