@@ -2,7 +2,7 @@
 
 Specific interfaces like below.
 
-```
+```go
 actually.Got(v).True(t)
 actually.Got(v).Expect(vv).Same(t)
 ```
@@ -17,7 +17,7 @@ And all assertion methods for 2 objects on Actually have `Same` prefix.
 
 This is a report of actually on fail.
 
-```
+```go
 === RUN   Test
     prog_test.go:10: 
             Trace:          /tmp/sandbox1598591906/prog_test.go:10
