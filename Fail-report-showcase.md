@@ -3,9 +3,7 @@
 [playground](https://go.dev/play/p/XWZspFfjN_g)
 
 ```go
-func Test(t *testing.T) {
-	a.Got("aiko").Expect("eiko").Same(t)
-}
+a.Got("aiko").Expect("eiko").Same(t)
 ```
 
 ```go
@@ -30,9 +28,7 @@ FAIL
 [playground](https://go.dev/play/p/xQHiO3xzy7Y)
 
 ```go
-func Test(t *testing.T) {
-	a.Got(int32(123)).Expect(float32(123)).Same(t)
-}
+a.Got(int32(123)).Expect(float32(123)).Same(t)
 ```
 
 ```go
