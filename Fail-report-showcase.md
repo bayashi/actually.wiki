@@ -1,3 +1,101 @@
+## Expect &lt;nil&gt;
+
+[playground](https://go.dev/play/p/RWbHaDd30xS)
+
+```go
+a.Got("").Nil(t)
+```
+
+```go
+=== RUN   Test
+    prog_test.go:10: 
+        	Trace:       	/tmp/sandbox1163385091/prog_test.go:10
+        	Function:    	Test()
+        	Expected:    	<nil>
+        	Actually got:	Type:string, ""
+--- FAIL: Test (0.00s)
+FAIL
+```
+
+## Expect not &lt;nil&gt;
+
+[playground](https://go.dev/play/p/4_96oZ30-65)
+
+```go
+a.Got(nil).NotNil(t)
+```
+
+```go
+=== RUN   Test
+    prog_test.go:10: 
+        	Trace:       	/tmp/sandbox331591686/prog_test.go:10
+        	Function:    	Test()
+        	Fail reason: 	Expected other than <nil>, but got <nil>
+        	Expected:    	Not <nil>
+        	Actually got:	<nil>
+--- FAIL: Test (0.00s)
+FAIL
+```
+
+## Expect True
+
+[playground](https://go.dev/play/p/uOGwIo5FPwd)
+
+```go
+a.Got(1).True(t)
+```
+
+```go
+=== RUN   Test
+    prog_test.go:10: 
+        	Trace:       	/tmp/sandbox543705390/prog_test.go:10
+        	Function:    	Test()
+        	Fail reason: 	Different type
+        	Expected:    	Boolean type <true>
+        	Actually got:	Type:int, 1
+--- FAIL: Test (0.00s)
+FAIL
+```
+
+### same boolean type, but it's `false`
+
+[playground](https://go.dev/play/p/Hr8_Ua5hTae)
+
+```go
+a.Got(false).True(t)
+```
+
+```go
+=== RUN   Test
+    prog_test.go:10: 
+        	Trace:       	/tmp/sandbox1884561809/prog_test.go:10
+        	Function:    	Test()
+        	Expected:    	Boolean type <true>
+        	Actually got:	false
+--- FAIL: Test (0.00s)
+FAIL
+```
+
+## Expect false
+[
+playground](https://go.dev/play/p/izAf-IHXQwH)
+
+```go
+a.Got(0).False(t)
+```
+
+```go
+=== RUN   Test
+    prog_test.go:10: 
+        	Trace:       	/tmp/sandbox414188558/prog_test.go:10
+        	Function:    	Test()
+        	Fail reason: 	Different type
+        	Expected:    	Boolean type <false>
+        	Actually got:	Type:int, 0
+--- FAIL: Test (0.00s)
+FAIL
+```
+
 ## Simple string
 
 [playground](https://go.dev/play/p/XWZspFfjN_g)
