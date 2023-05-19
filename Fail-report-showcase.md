@@ -1,3 +1,5 @@
+# Assert 1 object
+
 ## Expect &lt;nil&gt;
 
 [playground](https://go.dev/play/p/RWbHaDd30xS)
@@ -95,6 +97,8 @@ a.Got(0).False(t)
 --- FAIL: Test (0.00s)
 FAIL
 ```
+
+# Assert 2 objects
 
 ## Simple string
 
