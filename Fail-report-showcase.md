@@ -171,6 +171,8 @@ func TestRoot3ChildrenGChildWithProp(t *testing.T) {
 }
 ```
 
+Comparing by `Same()` with `X()` to show raw output.
+
 ```go
 render_test.go:111:
             Trace:          /home/bayashi/go/src/github.com/bayashi/go-proptree/render_test.go:111
