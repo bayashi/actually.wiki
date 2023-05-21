@@ -145,4 +145,76 @@ a.Got(int32(123)).Expect(float32(123)).Same(t)
 FAIL
 ```
 
-TBD...
+## Compare intricate strigns
+
+```go
+func TestRoot3ChildrenGChildWithProp(t *testing.T) {
+	expect := `
+┌* root: tag
+│   root description
+├─┬+ Child: tag
+│ │   Child description
+│ └──$ G-Child: tag
+│       G-Child description
+├──+ Child2: Tag
+│     Child2 description
+└──+ Child3: Tag
+      Child3 description
+`
+	root := Node("root").Icon("*").Tag("tag").Description("root description")
+	child := Node("Child").Icon("+").Tag("tag").Description("Child description")
+	gchild := Node("G-Child").Icon("$").Tag("tag").Description("G-Child description")
+	child2 := Node("Child2").Icon("+").Tag("tag").Description("Child2 description")
+	child3 := Node("Child3").Icon("+").Tag("tag").Description("Child3 description")
+	tree := root.Append(child.Append(gchild)).Append(child2).Append(child3)
+	actually.Got(render(tree)).Expect(expect).X().Same(t)
+}
+```
+
+```go
+render_test.go:111:
+            Trace:          /home/bayashi/go/src/github.com/bayashi/go-proptree/render_test.go:111
+            Function:       TestRoot3ChildrenGChildWithProp()
+            Fail reason:    Not same value
+            Expected:       Dump: "\n┌* root: tag\n│   root description\n├─┬+ Child: tag\n│ │   Child description\n│ └──$ G-Child: tag\n│       G-Child description\n├──+ Child2: Tag\n│     Child2 description\n└──+ Child3: Tag\n      Child3 description\n"
+            Actually got:   Dump: "\n┌* root: tag\n│   root description\n├─┬+ Child: tag\n│ │   Child description\n│ └──$ G-Child: tag\n│       G-Child description\n├──+ Child2: tag\n│     Child2 description\n└──+ Child3: tag\n      Child3 description\n"
+            Diff Details:   --- Expected
+                            +++ Actually got
+                            @@ -7,5 +7,5 @@
+                             │       G-Child description
+                            -├──+ Child2: Tag
+                            +├──+ Child2: tag
+                             │     Child2 description
+                            -└──+ Child3: Tag
+                            +└──+ Child3: tag
+                                   Child3 description
+            Expected Raw:   ---
+
+                            ┌* root: tag
+                            │   root description
+                            ├─┬+ Child: tag
+                            │ │   Child description
+                            │ └──$ G-Child: tag
+                            │       G-Child description
+                            ├──+ Child2: Tag
+                            │     Child2 description
+                            └──+ Child3: Tag
+                                  Child3 description
+
+                            ---
+            Got Raw:        ---
+
+                            ┌* root: tag
+                            │   root description
+                            ├─┬+ Child: tag
+                            │ │   Child description
+                            │ └──$ G-Child: tag
+                            │       G-Child description
+                            ├──+ Child2: tag
+                            │     Child2 description
+                            └──+ Child3: tag
+                                  Child3 description
+
+                            ---
+```
+
