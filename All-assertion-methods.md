@@ -84,4 +84,28 @@ If `ptr1` and `ptr2` are pointing same address, then pass.
 actually.Got(v).Expect(vv).SameType(t)
 ```
 
-If a type of `v` and a type of `vv` are same, then pass. No matter values. Just verify pointer addresses.
+If a type of `v` and a type of `vv` are same, then pass. No matter values. Just verify only types.
+
+## NotSameNumber
+
+```go
+actually.Got(v).Expect(vv).NotSameNumber(t)
+```
+
+If `v` and `vv` should be int, uint, or float for kind of numbers. And these should NOT be same values.
+
+## NotSamePointer
+
+```go
+actually.Got(ptr1).Expect(ptr2).NotSamePointer(t)
+```
+
+If `ptr1` and `ptr2` should be pointers. But these should NOT be pointing same address.
+
+## NotSameType
+
+```go
+actually.Got(v).Expect(vv).NotSameType(t)
+```
+
+If a type of `v` and a type of `vv` should NOT same, then pass. No matter values. Just verify only types.
