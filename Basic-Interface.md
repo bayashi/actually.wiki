@@ -11,7 +11,7 @@ Set any value by `Got`, then call assertion method with `*testing.T`. If you wan
 
 You can call the two methods `Got` and `Expect` in any order.
 
-And all assertion methods for 2 objects on Actually have `Same` prefix. 
+And all assertion methods for 2 objects on Actually have `Same` or `NotSame` prefix. 
 
 # Fail report
 
