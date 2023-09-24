@@ -29,4 +29,6 @@ This is a report of actually on fail.
 FAIL
 ```
 
-Actually's fail report has been implemented for that you can obviously see WHY THIS TEST WAS FAILED.
+Actually's fail report has been implemented for that you can obviously see WHY/HOW THIS TEST WAS FAILED.
+
+See also [Helper-functions](/Helper-functions) to make your development cheerful.
