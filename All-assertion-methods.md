@@ -1,6 +1,8 @@
 # Assertion for 1 object
 
-## True
+## Assertion for boolean value
+
+### True
 
 ```go
 actually.Got(v).True(t)
@@ -8,7 +10,7 @@ actually.Got(v).True(t)
 
 If `v` would be a `true` of boolean type, then it will pass. Otherwise, it will be failed.
 
-## False
+### False
 
 ```go
 actually.Got(v).False(t)
@@ -16,7 +18,11 @@ actually.Got(v).False(t)
 
 If `v` would be a `false` of boolean type, then it will pass. Otherwise, it will be failed.
 
-## Nil
+-----
+
+## Assertion for nil value
+
+### Nil
 
 ```go
 actually.Got(v).Nil(t)
@@ -24,7 +30,7 @@ actually.Got(v).Nil(t)
 
 If `v` would be a `nil`, then it will pass.
 
-## NotNil
+### NotNil
 
 ```
 actually.Got(v).NotNil(t)
@@ -32,7 +38,11 @@ actually.Got(v).NotNil(t)
 
 If `v` would be other than `nil`, then it will pass.
 
-## NoError
+-----
+
+## Assertion for error
+
+### NoError
 
 ```go
 actually.Got(err).NoError(t)
@@ -52,9 +62,11 @@ actually.GotError(err).NoError(t)
 
 # Assertion for 2 objects
 
+## Same*
+
 All assertions for 2 objects of Actually have prefix 'Same'.
 
-## Same
+### Same
 
 ```go
 actually.Got(v).Expect(vv).Same(t)
@@ -62,7 +74,7 @@ actually.Got(v).Expect(vv).Same(t)
 
 If `v` and `vv` are same, then pass. If 2 objects are different type, then fail. If these are same value, then it passes even if pointer addresses are defference.
 
-## SameNumber
+### SameNumber
 
 ```go
 actually.Got(v).Expect(vv).SameNumber(t)
@@ -70,7 +82,7 @@ actually.Got(v).Expect(vv).SameNumber(t)
 
 If `v` and `vv` are combartable and able to assume objects are same value. For example, int32 and int64, or int and float, for kind of numbers.
 
-## SamePointer
+### SamePointer
 
 ```go
 actually.Got(ptr1).Expect(ptr2).SamePointer(t)
@@ -78,7 +90,7 @@ actually.Got(ptr1).Expect(ptr2).SamePointer(t)
 
 If `ptr1` and `ptr2` are pointing same address, then pass.
 
-## SameType
+### SameType
 
 ```go
 actually.Got(v).Expect(vv).SameType(t)
@@ -86,7 +98,11 @@ actually.Got(v).Expect(vv).SameType(t)
 
 If a type of `v` and a type of `vv` are same, then pass. No matter values. Just verify only types.
 
-## NotSameNumber
+-----
+
+## NotSame*
+
+### NotSameNumber
 
 ```go
 actually.Got(v).Expect(vv).NotSameNumber(t)
@@ -94,7 +110,7 @@ actually.Got(v).Expect(vv).NotSameNumber(t)
 
 If `v` and `vv` should be int, uint, or float for kind of numbers. And these should NOT be same values.
 
-## NotSamePointer
+### NotSamePointer
 
 ```go
 actually.Got(ptr1).Expect(ptr2).NotSamePointer(t)
@@ -102,7 +118,7 @@ actually.Got(ptr1).Expect(ptr2).NotSamePointer(t)
 
 If `ptr1` and `ptr2` should be pointers. But these should NOT be pointing same address.
 
-## NotSameType
+### NotSameType
 
 ```go
 actually.Got(v).Expect(vv).NotSameType(t)
