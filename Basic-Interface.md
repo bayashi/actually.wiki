@@ -20,8 +20,8 @@ This is a report of actually on fail.
 ```go
 === RUN   Test
     prog_test.go:10: 
+            Test name:      Test
             Trace:          /tmp/sandbox1598591906/prog_test.go:10
-            Function:       Test()
             Fail reason:    Not same value
             Expected:       Type: int, Dump: 2
             Actually got:   Type: int, Dump: 1
