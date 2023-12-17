@@ -60,6 +60,7 @@ func Test(t *testing.T) {
 
     actually.Got(something).FailNow().Nil(t)          // Fail Now
 }
+```
 
 ### Skip
 
