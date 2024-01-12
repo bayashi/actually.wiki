@@ -58,6 +58,30 @@ actually.GotError(err).NoError(t)
 
 `GotError` accepts only `error` type. You can specify more strict on compile.
 
+-----
+
+## Assertion for string value by regexp
+
+### Match
+
+```go
+actually.Got("target string").Expect(`.ing$`).Match(t)
+```
+
+If a value of `Got` would match a value of `Expect` as regexp, then it will pass. Otherwise, it will be failed.
+
+Values of `Got` and `Expect` should be string type, anyway, it's going to be stringified by `fmt.Sprint`.
+
+### NotMatch
+
+```go
+actually.Got("target string").Expect(`^[a-z]+$`).NotMatch(t)
+```
+
+If a value of `Got` would NOT match a value of `Expect` as regexp, then it will pass. Otherwise, it will be failed. No matter why didn't match these.
+
+Values of `Got` and `Expect` should be string type, anyway, it's going to be stringified by `fmt.Sprint`.
+
 ----------
 
 # Assertion for 2 objects
