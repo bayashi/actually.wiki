@@ -82,6 +82,20 @@ If a value of `Got` would NOT match a value of `Expect` as regexp, then it will 
 
 Values of `Got` and `Expect` should be string type, anyway, it's going to be stringified by `fmt.Sprint`.
 
+-----
+
+## Assertion for length of an object
+
+### Len
+
+```go
+actually.Got([]int{1, 2}).Expect(2).Len(t)
+```
+
+Len asserts that the specified object has specific length.
+
+Len also fails if the object has a type that len() not accept.
+
 ----------
 
 # Assertion for 2 objects
