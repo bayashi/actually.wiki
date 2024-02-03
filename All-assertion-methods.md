@@ -140,6 +140,14 @@ If a type of `v` and a type of `vv` are same, then pass. No matter values. Just 
 
 ## NotSame*
 
+### NotSame
+
+```go
+actually.Got(v).Expect(vv).NotSame(t)
+```
+
+If `v` and `vv` are NOT same, then pass. If these are same value, then it should be FAIL even if pointer addresses are defference.
+
 ### NotSameNumber
 
 ```go
