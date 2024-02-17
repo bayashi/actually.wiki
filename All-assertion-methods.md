@@ -110,7 +110,7 @@ All assertions for 2 objects of Actually have prefix 'Same'.
 actually.Got(v).Expect(vv).Same(t)
 ```
 
-If `v` and `vv` are same, then pass. If 2 objects are different type, then fail. If these are same value, then it passes even if pointer addresses are defference.
+If `v` and `vv` are same, then pass. The 2 objects should be same type. If these are same value, then it passes even if pointer addresses are different.
 
 ### SameNumber
 
@@ -118,7 +118,7 @@ If `v` and `vv` are same, then pass. If 2 objects are different type, then fail.
 actually.Got(v).Expect(vv).SameNumber(t)
 ```
 
-If `v` and `vv` are combartable and able to assume objects are same value. For example, int32 and int64, or int and float, for kind of numbers.
+If `v` and `vv` are able to convert and able to assume objects are same value, then it's pass. For example, int32 and int64, or int and float, for kind of numbers.
 
 ### SamePointer
 
@@ -146,7 +146,7 @@ If a type of `v` and a type of `vv` are same, then pass. No matter values. Just 
 actually.Got(v).Expect(vv).NotSame(t)
 ```
 
-If `v` and `vv` are NOT same, then pass. If these are same value, then it should be FAIL even if pointer addresses are defference.
+If `v` and `vv` are NOT same, then pass. If these are same value, then it should be FAIL even if pointer addresses are different.
 
 ### NotSameNumber
 
