@@ -12,6 +12,14 @@ Also you can add a test on 2nd arg of assertion methods.
 actually.Got(v).True(t, "v is true")
 ```
 
+### Skip
+
+```go
+actually.Skip(t)
+```
+
+`Skip` is a shorthand for `-short` option on running a test.
+
 ## X
 
 If you additionally call `X`, then a stringified raw data will be shown on fail. It would be helpful for complecated string which including multiple `\t` or `\n`.
@@ -61,11 +69,3 @@ func Test(t *testing.T) {
     actually.Got(something).FailNow().Nil(t)          // Fail Now
 }
 ```
-
-### Skip
-
-```go
-actually.Skip(t)
-```
-
-`Skip` is a shorthand for `-short` option on running a test.
