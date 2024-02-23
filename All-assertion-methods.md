@@ -60,6 +60,35 @@ actually.GotError(err).NoError(t)
 
 -----
 
+## Assertion for panic
+
+### Panic
+
+```go
+actually.Got(func(){ panic("OMG") }).Panic(t)
+```
+
+If a func of `Got` panics, then it will pass. Otherwise, it will be failed.
+
+
+### PanicMessage
+
+```go
+actually.Got(func(){ panic("OMG") }).Expect("OMG").PanicMessage(t)
+```
+
+If a func of `Got` panics, and a value of `Expect` matches with a message from panic, then it will pass. Otherwise, it will be failed.
+
+### NoPanic
+
+```go
+actually.Got(func(){}).NoPanic(t)
+```
+
+If a func of `Got` doesn't panic, then it will pass. Otherwise, it will be failed.
+
+-----
+
 ## Assertion for string value by regexp
 
 ### Match
