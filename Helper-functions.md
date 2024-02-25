@@ -20,6 +20,17 @@ actually.Skip(t)
 
 `Skip` is a shorthand for `-short` option on running a test.
 
+
+### Fi
+
+```go
+if res := actually.Got(true).False(t).Fi(); !res {
+    // your own some action on fail
+}
+```
+
+`Fi` returns whether a test failed as boolean.
+
 ## X
 
 If you additionally call `X`, then a stringified raw data will be shown on fail. It would be helpful for complecated string which including multiple `\t` or `\n`.
