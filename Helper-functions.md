@@ -36,6 +36,14 @@ You can get diff of 2 objects on anywhere. If these are objects, then these will
 fmt.Println(actually.Diff(a, b))
 ```
 
+## Dump
+
+You can get dumped string of an object on anywhere. 
+
+```go
+fmt.Println(actually.Dump(a))
+```
+
 ## Wrapper functions of testing module
 
 ### FailNow
