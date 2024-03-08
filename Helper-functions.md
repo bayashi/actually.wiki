@@ -55,6 +55,16 @@ You can get dumped string of an object on anywhere.
 fmt.Println(actually.Dump(a))
 ```
 
+## Debug
+
+You can show debug info on only fail. 
+
+```go
+actually.Got(g).Expect(e).Debug(someInfo).Same(t)
+```
+
+`someInfo` will be dumped in fail report nicely.
+
 ## Wrapper functions of testing module
 
 ### FailNow
