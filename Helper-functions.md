@@ -60,7 +60,7 @@ fmt.Println(actually.Dump(a))
 You can show debug info on only fail. 
 
 ```go
-actually.Got(g).Expect(e).Debug(someInfo).Same(t)
+actually.Got(g).Expect(e).Debug("label", someInfo).Same(t)
 ```
 
 `someInfo` will be dumped in fail report nicely.
