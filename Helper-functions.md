@@ -57,7 +57,7 @@ fmt.Println(actually.Dump(a))
 
 ## Debug
 
-You can show debug info on only fail. 
+You can show debug info only on fail. 
 
 ```go
 actually.Got(g).Expect(e).Debug("label", someInfo).Same(t)
