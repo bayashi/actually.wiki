@@ -167,6 +167,38 @@ If a type of `v` and a type of `vv` are same, then pass. No matter values. Just 
 
 -----
 
+### Cmp
+
+```go
+actually.Got(v).Expect(vv).Cmp(t)
+```
+
+Cmp method gets the differences between two objects by go-cmp.Diff.
+If you need to set cmp.Option, then you shoud use `CmpOpt(cmp.Option)` method before calling Cmp.
+Cmp method is just a wrapper of go-cmp.Diff. So, it's same that unexported fields are not compared by default;
+they result in panics unless suppressed by using an Ignore option. It may panic if it cannot compare the values.
+
+### CmpAllowUnexported
+
+```go
+actually.Got(v).Expect(vv).CmpAllowUnexported(t)
+```
+
+CmpAllowUnexported method gets the differences between two objects by go-cmp.Diff with cmp.AllowUnexported option.
+It accepts unexported methods to compare instead panic. If you would like to ignore unexported methods,
+then you can use cmpopts.IgnoreUnexported or some cmpopt's options to ignore.
+
+### CmpOpt
+
+```go
+actually.Got(v).Expect(vv).CmpOpt(cmpopts.IgnoreFields(Foo{}, "Field")).Cmp(t)
+```
+
+CmpOpt method sets/adds options for Cmp* methods.
+There is no method to reset cmpOpts. Just set all opts at one time, or add opts.
+
+-----
+
 ## NotSame*
 
 ### NotSame
