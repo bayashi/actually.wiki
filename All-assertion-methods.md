@@ -178,6 +178,14 @@ If you need to set cmp.Option, then you shoud use `CmpOpt(cmp.Option)` method be
 Cmp method is just a wrapper of go-cmp.Diff. So, it's same that unexported fields are not compared by default;
 they result in panics unless suppressed by using an Ignore option. It may panic if it cannot compare the values.
 
+### CmpProto
+
+```go
+actually.Got(protoMessage1).Expect(protoMessage2).CmpProto(t)
+```
+
+CmpProto method gets the differences between two Protobuf messages by go-cmp.Diff with protocmp.Transform option.
+
 ### CmpAllowUnexported
 
 ```go
