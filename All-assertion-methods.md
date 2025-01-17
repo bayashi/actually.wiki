@@ -196,6 +196,16 @@ CmpAllowUnexported method gets the differences between two objects by go-cmp.Dif
 It accepts unexported methods to compare instead panic. If you would like to ignore unexported methods,
 then you can use cmpopts.IgnoreUnexported or some cmpopt's options to ignore.
 
+### CmpIgnoreUnexported
+
+```go
+actually.Got(v).Expect(vv).CmpIgnoreUnexported(t)
+```
+
+CmpIgnoreUnexported method gets the differences between two objects by go-cmp.Diff with cmpopts.IgnoreUnexported option.
+It ignores unexported methods to compare structs instead panic. If you would like to compare also unexported methods,
+then you can use CmpAllowUnexported method.
+
 ### CmpOpt
 
 ```go
