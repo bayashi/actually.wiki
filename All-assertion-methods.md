@@ -202,8 +202,8 @@ then you can use cmpopts.IgnoreUnexported or some cmpopt's options to ignore.
 actually.Got(v).Expect(vv).CmpIgnoreUnexported(t)
 ```
 
-CmpIgnoreUnexported method gets the differences between two objects by go-cmp.Diff with cmpopts.IgnoreUnexported option.
-It ignores unexported methods to compare structs instead panic. If you would like to compare also unexported methods,
+CmpIgnoreUnexported method gets the differences between two structs by go-cmp.Diff with cmpopts.IgnoreUnexported option.
+It ignores unexported methods to compare instead panic. If you would like to compare with also unexported methods,
 then you can use CmpAllowUnexported method.
 
 ### CmpOpt
