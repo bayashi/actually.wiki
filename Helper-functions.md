@@ -44,7 +44,7 @@ actually.Got(v).X().True(t)
 You can get diff of 2 objects on anywhere. If these are objects, then these will be compared as dumped data. 
 
 ```go
-fmt.Println(actually.Diff(a, b))
+t.Log(actually.Diff(a, b))
 ```
 
 ## Dump
@@ -52,7 +52,7 @@ fmt.Println(actually.Diff(a, b))
 You can get dumped string of an object on anywhere. 
 
 ```go
-fmt.Println(actually.Dump(a))
+t.Log(actually.Dump(a))
 ```
 
 ## Debug
