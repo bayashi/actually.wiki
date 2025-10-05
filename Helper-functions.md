@@ -73,28 +73,11 @@ actually.Got(g).Expect(e).Debug("label", someInfo).Same(t)
 actually.Got(v).FailNow().True(t)
 ```
 
-### FailNowOn
+### FailNow in bulk
 
 ```go
-actually.FailNowOn(t)
-```
-
-`FailNowOn` is enabled during one test function unless you specifically turn it off.
-
-### FaiNotNow / FailNotNowOn
-
-`FaiNotNow` and `FailNotNowOn` are opposite of `FailNow` and `FailNowOn`
-
-```go
-func Test(t *testing.T) {
-    actually.FailNowOn(t)
-    actually.Got(something).Nil(t)                    // Fail Now
-    actually.Got(something).Expect(something).Same(t) // Fail Now
-
-    actually.FailNotNowOn(t)
-    actually.Got(something).Nil(t)                    // NOT Fail Now
-    actually.Got(something).Expect(something).Same(t) // NOT Fail Now
-
-    actually.Got(something).FailNow().Nil(t)          // Fail Now
-}
+actually.FailNow(func() {
+    actually.Got(false).True(t)
+    actually.Got(true).False(t) // not executed
+})
 ```
